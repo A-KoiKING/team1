@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://6ru2snsux161" path="res://my_world.gd" id="2_cery3"]
 [ext_resource type="Script" uid="uid://ct2bcv8n6a8bq" path="res://virus.gd" id="7_x20wr"]
+[ext_resource type="Texture2D" uid="uid://cqghwffnginb2" path="res://img/zyohosyorienshusitu-resized.jpg" id="3_x20wr"]
 [ext_resource type="PackedScene" uid="uid://birorjaf7130i" path="res://apple.tscn" id="res://apple.tscn"]
+[ext_resource type="PackedScene" uid="uid://c6y01b3tfrf6y" path="res://guardian.tscn" id="res://guardian.tscn"]
 [ext_resource type="PackedScene" uid="uid://cwb8u3pq24cdt" path="res://hanako.tscn" id="res://hanako.tscn"]
 [ext_resource type="PackedScene" uid="uid://bt5vi5g7hm8j8" path="res://orange.tscn" id="res://orange.tscn"]
 [ext_resource type="PackedScene" uid="uid://dxqcd12g4nqsq" path="res://virus.tscn" id="res://virus.tscn"]
@@ -16,6 +18,7 @@ script = ExtResource("2_cery3")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1597890546]
 texture = SubResource("CompressedTexture2D_uguu0")
+texture = ExtResource("3_x20wr")
 
 [node name="HANAKO" parent="." index="2" unique_id=1239789849 instance=ExtResource("res://hanako.tscn")]
 position = Vector2(419, 161)
@@ -30,3 +33,6 @@ position = Vector2(233, 286)
 position = Vector2(77, 339)
 script = ExtResource("7_x20wr")
 speed = 100
+
+[node name="Guardian" parent="." index="6" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
+speed = 150.0
