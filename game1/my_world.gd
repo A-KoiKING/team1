@@ -1,11 +1,16 @@
 extends Node2D
 
+@onready var virus_scene = preload("res://virus.tscn")
+
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func _ready():
+	# HANAKO をインスタンス化
+	var virus = virus_scene.instantiate()
+	# インスタンス化したHANAKOの座標をセットf
+	virus.position = Vector2(100,100)
+	# MyWorldシーンにHANAKOを追加
+	add_child(virus)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
