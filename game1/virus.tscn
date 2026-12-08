@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dxqcd12g4nqsq"]
+
+[ext_resource type="Texture2D" uid="uid://8h5l1d6kxh4j" path="res://img/TARO.png" id="2_ifgnm"]
+[ext_resource type="PackedScene" uid="uid://bpyevpyu03sxt" path="res://actor.tscn" id="res://actor.tscn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5nuwd"]
+radius = 15.0
+height = 54.0
+
+[node name="Virus" unique_id=1239789849 instance=ExtResource("res://actor.tscn")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=712688549]
+texture = ExtResource("2_ifgnm")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=881902376]
+shape = SubResource("CapsuleShape2D_5nuwd")
