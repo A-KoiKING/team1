@@ -1,11 +1,15 @@
-extends Actor
+extends Area2D
 
+@export var bullet_scene: PackedScene
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	while true:
+		shoot()
+		await get_tree().create_timer(1.0).timeout
 
+func shoot() -> void:
+	print("撃った")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	var bullet = bullet_scene.instantiate()
+	get_parent().add_child(bullet)
+	bullet.global_position = global_position

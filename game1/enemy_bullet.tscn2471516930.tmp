@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cw0onfvdj0xt5"]
+
+[ext_resource type="Script" uid="uid://6ru2snsux161" path="res://my_world.gd" id="2_vqhpa"]
+[ext_resource type="Texture2D" uid="uid://cu8r7k323oo07" path="res://img/MyWorld.jpg" id="3_ixohn"]
+[ext_resource type="Script" uid="uid://r6yrwp86q7vl" path="res://enemy_bullet.gd" id="8_64bl4"]
+[ext_resource type="Texture2D" uid="uid://d1iwm82kvdqeo" path="res://img/enemybullet.png" id="9_yc5fh"]
+[ext_resource type="PackedScene" uid="uid://birorjaf7130i" path="res://apple.tscn" id="res://apple.tscn"]
+[ext_resource type="PackedScene" uid="uid://cwb8u3pq24cdt" path="res://hanako.tscn" id="res://hanako.tscn"]
+[ext_resource type="PackedScene" uid="uid://bt5vi5g7hm8j8" path="res://orange.tscn" id="res://orange.tscn"]
+[ext_resource type="PackedScene" uid="uid://bolsvtcgscjtr" path="res://taro.tscn" id="res://taro.tscn"]
+[ext_resource type="PackedScene" uid="uid://6o7fxp26ru0v" path="res://world.tscn" id="res://world.tscn"]
+
+[node name="MyWorld" unique_id=1137961271 instance=ExtResource("res://world.tscn")]
+script = ExtResource("2_vqhpa")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1597890546]
+texture = ExtResource("3_ixohn")
+
+[node name="HANAKO" parent="." index="2" unique_id=1239789849 instance=ExtResource("res://hanako.tscn")]
+position = Vector2(76, 330)
+
+[node name="APPLE" parent="." index="3" unique_id=1031293144 instance=ExtResource("res://apple.tscn")]
+position = Vector2(281, 173)
+bullet_scene = null
+
+[node name="ORANGE" parent="." index="4" unique_id=102455163 instance=ExtResource("res://orange.tscn")]
+position = Vector2(233, 286)
+
+[node name="TARO" parent="." index="5" unique_id=1860243551 instance=ExtResource("res://taro.tscn")]
+position = Vector2(312, 240)
+
+[node name="EnemyBullet" type="Area2D" parent="." index="6" unique_id=683278006]
+script = ExtResource("8_64bl4")
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemyBullet" index="0" unique_id=556589246]
+texture = ExtResource("9_yc5fh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBullet" index="1" unique_id=292601627]
