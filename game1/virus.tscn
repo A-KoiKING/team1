@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxqcd12g4nqsq"]
 
-[ext_resource type="Texture2D" uid="uid://8h5l1d6kxh4j" path="res://img/TARO.png" id="2_ifgnm"]
+[ext_resource type="Script" uid="uid://ct2bcv8n6a8bq" path="res://virus.gd" id="2_8v58v"]
+[ext_resource type="Texture2D" uid="uid://c1pomh6cqv0bg" path="res://img/computer_hacker_black1.png" id="3_8v58v"]
 [ext_resource type="PackedScene" uid="uid://bpyevpyu03sxt" path="res://actor.tscn" id="res://actor.tscn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5nuwd"]
@@ -8,9 +9,12 @@ radius = 15.0
 height = 54.0
 
 [node name="Virus" unique_id=1239789849 instance=ExtResource("res://actor.tscn")]
+script = ExtResource("2_8v58v")
+speed = 100
 
 [node name="Sprite2D" parent="." index="0" unique_id=712688549]
-texture = ExtResource("2_ifgnm")
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("3_8v58v")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=881902376]
 shape = SubResource("CapsuleShape2D_5nuwd")
