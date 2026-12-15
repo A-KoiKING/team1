@@ -6,6 +6,8 @@ extends Actor
 
 # onready をつけると開始時に表示領域のサイズを取得する
 @onready var screen_size = get_viewport_rect().size 
+@export var player_bullet_scene = preload("res://player_bullet.tscn")
+var can_shoot = true
 
 # 各フレームごとに繰り返し実行される関数
 func _process(delta):
@@ -28,3 +30,15 @@ func _process(delta):
 	position += velocity*delta
 	# 画面外に出ないようにクランプする
 	position = position.clamp(Vector2.ZERO, screen_size)
+	
+	if Input.is_action_pressed("z") and can_shoot:
+		shoot()
+		can_shoot = false
+		await get_tree().create_timer(1.0).timeout
+		can_shoot = true
+	
+	
+func shoot() -> void:
+	var bullet = player_bullet_scene.instantiate()
+	get_parent().add_child(bullet)
+	bullet.global_position = global_position

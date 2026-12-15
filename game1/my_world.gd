@@ -5,10 +5,11 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	print(get_script())
 	# HANAKO をインスタンス化
 	var virus = virus_scene.instantiate()
 	# インスタンス化したHANAKOの座標をセットf
-	virus.position = Vector2(100,100)
+	virus.position = Vector2(100,300)
 	# MyWorldシーンにHANAKOを追加
 	add_child(virus)
 
