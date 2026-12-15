@@ -24,6 +24,7 @@ position = Vector2(419, 161)
 
 [node name="APPLE" parent="." index="3" unique_id=1031293144 instance=ExtResource("res://apple.tscn")]
 position = Vector2(281, 173)
+hp = 3
 enemy_bullet_scene = ExtResource("6_egp3a")
 
 [node name="ORANGE" parent="." index="4" unique_id=102455163 instance=ExtResource("res://orange.tscn")]
