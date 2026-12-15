@@ -9,7 +9,7 @@ func _ready():
 	# HANAKO をインスタンス化
 	var virus = virus_scene.instantiate()
 	# インスタンス化したHANAKOの座標をセットf
-	virus.position = Vector2(100,100)
+	virus.position = Vector2(100,300)
 	# MyWorldシーンにHANAKOを追加
 	add_child(virus)
 
