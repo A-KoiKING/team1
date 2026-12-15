@@ -31,4 +31,5 @@ enemy_bullet_scene = ExtResource("6_egp3a")
 position = Vector2(233, 286)
 
 [node name="Guardian" parent="." index="5" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
-speed = 150.0
+speed = 200.0
+hp = 3
