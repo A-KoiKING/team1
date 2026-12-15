@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://c41fysoj1wevu"]
 
 [ext_resource type="Script" uid="uid://6ru2snsux161" path="res://my_world.gd" id="2_cery3"]
-[ext_resource type="PackedScene" uid="uid://cw0onfvdj0xt5" path="res://enemy_bullet.tscn" id="6_egp3a"]
-[ext_resource type="Script" uid="uid://ct2bcv8n6a8bq" path="res://virus.gd" id="7_x20wr"]
 [ext_resource type="Texture2D" uid="uid://cqghwffnginb2" path="res://img/zyohosyorienshusitu-resized.jpg" id="3_x20wr"]
+[ext_resource type="PackedScene" uid="uid://cw0onfvdj0xt5" path="res://enemy_bullet.tscn" id="6_egp3a"]
 [ext_resource type="PackedScene" uid="uid://birorjaf7130i" path="res://apple.tscn" id="res://apple.tscn"]
 [ext_resource type="PackedScene" uid="uid://c6y01b3tfrf6y" path="res://guardian.tscn" id="res://guardian.tscn"]
 [ext_resource type="PackedScene" uid="uid://cwb8u3pq24cdt" path="res://hanako.tscn" id="res://hanako.tscn"]
 [ext_resource type="PackedScene" uid="uid://bt5vi5g7hm8j8" path="res://orange.tscn" id="res://orange.tscn"]
-[ext_resource type="PackedScene" uid="uid://dxqcd12g4nqsq" path="res://virus.tscn" id="res://virus.tscn"]
 [ext_resource type="PackedScene" uid="uid://6o7fxp26ru0v" path="res://world.tscn" id="res://world.tscn"]
 
 [node name="MyWorld" unique_id=1137961271 instance=ExtResource("res://world.tscn")]
@@ -31,8 +29,5 @@ bullet_scene = ExtResource("6_egp3a")
 [node name="ORANGE" parent="." index="4" unique_id=102455163 instance=ExtResource("res://orange.tscn")]
 position = Vector2(233, 286)
 
-[node name="VIRUS" parent="." index="5" unique_id=1558364203 instance=ExtResource("res://virus.tscn")]
-position = Vector2(77, 339)
-
-[node name="Guardian" parent="." index="6" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
+[node name="Guardian" parent="." index="5" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
 speed = 150.0

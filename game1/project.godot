@@ -24,6 +24,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/modify_tscn/plugin.cfg")
 
+[global_group]
+
+player="プレイヤーが操作するキャラ"
+
 [input]
 
 up={

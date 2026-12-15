@@ -8,8 +8,9 @@
 radius = 15.0
 height = 54.0
 
-[node name="Virus" unique_id=1239789849 instance=ExtResource("res://actor.tscn")]
+[node name="Virus" unique_id=1239789849 groups=["player"] instance=ExtResource("res://actor.tscn")]
 script = ExtResource("2_8v58v")
+max_hp = 100
 speed = 100
 
 [node name="Sprite2D" parent="." index="0" unique_id=712688549]
