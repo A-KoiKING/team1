@@ -2,18 +2,13 @@
 
 [ext_resource type="Script" uid="uid://6ru2snsux161" path="res://my_world.gd" id="2_cery3"]
 [ext_resource type="Texture2D" uid="uid://cqghwffnginb2" path="res://img/zyohosyorienshusitu-resized.jpg" id="3_x20wr"]
-[ext_resource type="Script" uid="uid://ct2bcv8n6a8bq" path="res://virus.gd" id="7_x20wr"]
-[ext_resource type="PackedScene" path="res://virus.tscn" id="res://virus.tscn"]
-[ext_resource type="Script" uid="uid://cakc168w050bs" path="res://guardian.gd" id="9_uguu0"]
-[ext_resource type="Texture2D" uid="uid://gf7upnism62q" path="res://img/APPLE.png" id="10_vjya4"]
 [ext_resource type="PackedScene" uid="uid://cw0onfvdj0xt5" path="res://enemy_bullet.tscn" id="6_egp3a"]
+[ext_resource type="PackedScene" uid="uid://birorjaf7130i" path="res://apple.tscn" id="res://apple.tscn"]
 [ext_resource type="PackedScene" uid="uid://c6y01b3tfrf6y" path="res://guardian.tscn" id="res://guardian.tscn"]
 [ext_resource type="PackedScene" uid="uid://cwb8u3pq24cdt" path="res://hanako.tscn" id="res://hanako.tscn"]
 [ext_resource type="PackedScene" uid="uid://bt5vi5g7hm8j8" path="res://orange.tscn" id="res://orange.tscn"]
+[ext_resource type="PackedScene" path="res://virus.tscn" id="res://virus.tscn"]
 [ext_resource type="PackedScene" uid="uid://6o7fxp26ru0v" path="res://world.tscn" id="res://world.tscn"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_d515j"]
-radius = 23.0
 
 [node name="MyWorld" unique_id=1137961271 instance=ExtResource("res://world.tscn")]
 script = ExtResource("2_cery3")
@@ -28,28 +23,18 @@ offset_bottom = 88.0
 [node name="HANAKO" parent="." index="2" unique_id=1239789849 instance=ExtResource("res://hanako.tscn")]
 position = Vector2(419, 161)
 
-[node name="ORANGE" parent="." index="3" unique_id=102455163 instance=ExtResource("res://orange.tscn")]
+[node name="APPLE" parent="." index="3" unique_id=1031293144 instance=ExtResource("res://apple.tscn")]
+position = Vector2(281, 173)
+hp = 3
+enemy_bullet_scene = ExtResource("6_egp3a")
+
+[node name="ORANGE" parent="." index="4" unique_id=102455163 instance=ExtResource("res://orange.tscn")]
 position = Vector2(233, 286)
 
-[node name="VIRUS" parent="." index="4" unique_id=1558364203 instance=ExtResource("res://virus.tscn")]
+[node name="VIRUS" parent="." index="5" unique_id=1558364203 instance=ExtResource("res://virus.tscn")]
 position = Vector2(77, 339)
-script = ExtResource("7_x20wr")
 speed = 100
 
-[node name="Guardian" type="Area2D" parent="." index="5" unique_id=1446892359]
-collision_mask = 4294967295
-script = ExtResource("9_uguu0")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Guardian" index="0" unique_id=712688549]
-texture = ExtResource("10_vjya4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Guardian" index="1" unique_id=881902376]
-shape = SubResource("CircleShape2D_d515j")
-
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="Guardian" index="2" unique_id=1459474429]
-
-[connection signal="area_entered" from="Guardian" to="Guardian" method="_on_area_entered"]
-[connection signal="body_entered" from="Guardian" to="Guardian" method="_on_body_entered"]
-[connection signal="screen_exited" from="Guardian/VisibleOnScreenEnabler2D" to="Guardian" method="_on_visible_on_screen_enabler_2d_screen_exited"]
-
+[node name="Guardian" parent="." index="6" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
+speed = 200.0
+hp = 3

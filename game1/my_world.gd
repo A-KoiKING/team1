@@ -1,10 +1,10 @@
 extends Node2D
 
 @onready var virus_scene = preload("res://virus.tscn")
+@onready var apple_scene = preload("res://apple.tscn")
 
 # 左上のHP表示用Label
 @onready var hp_label = $CanvasLayer/Label
-
 
 func _ready():
 	# VIRUSをインスタンス化
@@ -23,6 +23,19 @@ func _ready():
 	virus.hp_changed.connect(update_hp)
 	
 	print("HPシグナル接続完了")
+
+	# APPLEをランダムに3つ生成
+	for i in range(3):
+		var apple = apple_scene.instantiate()
+
+		# ランダムな座標を設定
+		var x = randf_range(300, 700)
+		var y = randf_range(50, 400)
+
+		apple.position = Vector2(x, y)
+
+		# MyWorldに追加
+		add_child(apple)
 
 
 # HP表示を更新する関数

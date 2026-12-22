@@ -3,5 +3,5 @@
 [ext_resource type="Script" uid="uid://j41y30rnxvta" path="res://player_bullet.gd" id="2_nnlih"]
 [ext_resource type="PackedScene" uid="uid://cw0onfvdj0xt5" path="res://enemy_bullet.tscn" id="res://enemy_bullet.tscn"]
 
-[node name="PlayerBullet" unique_id=254913422 instance=ExtResource("res://enemy_bullet.tscn")]
+[node name="PlayerBullet" unique_id=254913422 groups=["player_bullet"] instance=ExtResource("res://enemy_bullet.tscn")]
 script = ExtResource("2_nnlih")
