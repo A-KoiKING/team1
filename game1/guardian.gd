@@ -1,17 +1,42 @@
 extends Actor
 
-@onready var APPLE: Node2D = $"../APPLE"
-@export var speed: float = 150.0
+# @onready var APPLE: Node2D = $"../APPLE"
+# @export var speed: float = 150.0
 
-# Called when the node enters the scene tree for the first time.
+const BULLET_SCENE = preload("res://enemy_bullet.tscn")
+
+@export var speed := 200.0
+
+var direction := Vector2.ZERO
+var change_time := 0.0
+
 func _ready() -> void:
-	pass # Replace with function body.
+	while true:
+		shoot()
+		await get_tree().create_timer(1.0).timeout
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
-	if APPLE == null:
-		return
+func _process(delta: float) -> void:
+	change_time -= delta
 	
-	var direction: Vector2 = global_position.direction_to(APPLE.global_position)
-	global_position += direction * speed * delta
+	if change_time <= 0:
+		change_time = 0.5
+		
+		direction = Vector2(
+			randf_range(-1.0, 1.0),
+			randf_range(-1.0, 1.0)
+		).normalized()
+		
+	position += direction * speed * delta
+	
+	position.x = clamp(position.x, 30.0,770.0)
+	position.y = clamp(position.y, 30.0,370.0)
+	
+func shoot() -> void:
+	var bullet = BULLET_SCENE.instantiate()
+	get_parent().add_child(bullet)
+	bullet.global_position = global_position
+	
+	
+# func _physics_process(delta: float) -> void:
+#	var direction: Vector2 = global_position.direction_to(APPLE.global_position)
+#	global_position += direction * speed * delta

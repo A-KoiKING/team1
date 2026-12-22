@@ -11,7 +11,7 @@ func _ready():
 	var virus = virus_scene.instantiate()
 
 	# VIRUSの座標を設定
-	virus.position = Vector2(100, 100)
+	virus.position = Vector2(100,300)
 
 	# MyWorldシーンに追加
 	add_child(virus)
