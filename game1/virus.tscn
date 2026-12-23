@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxqcd12g4nqsq"]
 
 [ext_resource type="Script" uid="uid://ct2bcv8n6a8bq" path="res://virus.gd" id="2_8v58v"]
+[ext_resource type="PackedScene" uid="uid://dysmv72dg1iuw" path="res://player_bullet.tscn" id="3_8fg0l"]
 [ext_resource type="Texture2D" uid="uid://c1pomh6cqv0bg" path="res://img/computer_hacker_black1.png" id="3_8v58v"]
 [ext_resource type="PackedScene" uid="uid://bpyevpyu03sxt" path="res://actor.tscn" id="res://actor.tscn"]
 
@@ -11,7 +12,8 @@ height = 54.0
 [node name="Virus" unique_id=1239789849 groups=["player"] instance=ExtResource("res://actor.tscn")]
 script = ExtResource("2_8v58v")
 max_hp = 100
-speed = 100
+speed = 200
+player_bullet_scene = ExtResource("3_8fg0l")
 
 [node name="Sprite2D" parent="." index="0" unique_id=712688549]
 scale = Vector2(0.135, 0.135)

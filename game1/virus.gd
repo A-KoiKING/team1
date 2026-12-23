@@ -53,7 +53,7 @@ func die() -> void:
 
 # 移動速度 (ピクセル/秒)
 # export をつけるとTAROのインスペクタで数値を変更できるようになる
-@export var speed = 100 
+@export var speed = 200
 
 
 # onready をつけると開始時に表示領域のサイズを取得する

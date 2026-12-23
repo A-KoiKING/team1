@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 		
 	position += direction * speed * delta
 	
-	position.x = clamp(position.x, 30.0,770.0)
+	position.x = clamp(position.x, 240.0,770.0)
 	position.y = clamp(position.y, 30.0,370.0)
 	
 func shoot() -> void:

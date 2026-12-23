@@ -55,6 +55,8 @@ func _ready() -> void:
 		# 敵を追加
 		add_child(guardian)
 
+		# MyWorldシーンに追加
+		add_child(guardian)
 
 # HP表示を更新
 func update_hp(current_hp: int) -> void:
