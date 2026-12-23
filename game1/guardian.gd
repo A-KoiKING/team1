@@ -43,17 +43,24 @@ func shoot() -> void:
 	bullet.global_position = global_position
 	
 # プレイヤーの弾が当たったとき
-func _on_area_entered(area):
-	if area.is_in_group("player_bullet"):
-		# HPを1減らす
-		hp -= 1
-		print("appleの残りHP:", hp)
+func _on_area_entered(area: Area2D) -> void:
 
-		# 当たった弾を削除
+	if area.is_in_group("player_bullet"):
+
+		hp -= 1
+
+		print("GUARDIANの残りHP:", hp)
+
 		area.queue_free()
 
-		# HPが0になったら消える
 		if hp <= 0:
+
+			# MyWorldからプレイヤーを取得
+			var world = get_parent()
+
+			if world.player != null and is_instance_valid(world.player):
+				world.player.level_up()
+
 			queue_free()
 
 	

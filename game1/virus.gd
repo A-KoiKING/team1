@@ -1,5 +1,27 @@
 extends Actor
 
+# プレイヤーのレベル
+var level: int = 1
+
+# レベルが変わったときの通知
+signal level_changed(new_level: int)
+
+# レベルアップ処理
+func level_up() -> void:
+	level += 1
+
+	# 最大HPを10増やす
+	max_hp += 10
+
+	# 現在HPを10回復
+	hp = min(hp + 10, max_hp)
+
+	print("レベルアップ！ 現在のレベル:", level)
+	print("最大HP:", max_hp)
+
+	level_changed.emit(level)
+	hp_changed.emit(hp)
+
 # プレイヤーの最大HP
 @export var max_hp: int = 100
 

@@ -18,6 +18,14 @@ texture = ExtResource("3_x20wr")
 [node name="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1596799062) index="0" unique_id=358788487]
 offset_right = 192.0
 offset_bottom = 88.0
+theme_override_font_sizes/font_size = 48
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1596799062) index="1" unique_id=1235252272]
+offset_left = 241.0
+offset_top = 1.0
+offset_right = 495.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 48
 
 [node name="HANAKO" parent="." index="2" unique_id=1239789849 instance=ExtResource("res://hanako.tscn")]
 position = Vector2(419, 161)
@@ -27,7 +35,6 @@ position = Vector2(233, 286)
 
 [node name="VIRUS" parent="." index="4" unique_id=1558364203 instance=ExtResource("res://virus.tscn")]
 position = Vector2(77, 339)
-max_hp = 100
 player_bullet_scene = ExtResource("8_3m0a6")
 
 [node name="GUARDIAN" parent="." index="5" unique_id=1446892359 instance=ExtResource("res://guardian.tscn")]
