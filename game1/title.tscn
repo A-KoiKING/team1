@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c4e2u1pet2347"]
+
+[ext_resource type="Script" uid="uid://dq3gysy0sokxe" path="res://title.gd" id="1_y7k74"]
+
+[node name="TITLE" type="CanvasLayer" unique_id=367532552]
+script = ExtResource("1_y7k74")
+
+[node name="Label" type="Label" parent="." unique_id=2091254608]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -11.5
+offset_right = 68.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "KOSEN SURVIVOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=339964336]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1495759674]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 100.0
+offset_right = 60.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 7
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=176467096]
+layout_mode = 2
+text = "サバイバー開始"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=216441781]
+layout_mode = 2
+text = "サバイバー終了"
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

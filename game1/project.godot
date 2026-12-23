@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="godot_template"
-run/main_scene="uid://c41fysoj1wevu"
+run/main_scene="uid://c4e2u1pet2347"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
